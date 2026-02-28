@@ -1,0 +1,13 @@
+{
+  "name": "faceswap-tester",
+  "version": "1.0.0",
+  "description": "Test and compare face-swap / virtual try-on APIs on product images",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

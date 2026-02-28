@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Face Swap API Tester</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <header>
+    <h1>Face Swap API Tester</h1>
+    <div id="api-status"></div>
+  </header>
+
+  <main>
+    <section class="panel" id="input-panel">
+      <h2>1. Select Product Image</h2>
+      <div id="product-images" class="image-grid"></div>
+
+      <h2>2. Select Model / User Image(s)</h2>
+      <p class="hint">Click to select. Shift+click to select multiple (for Gemini multi-image prompts).</p>
+      <div id="model-images" class="image-grid"></div>
+
+      <details>
+        <summary>Full-resolution model images</summary>
+        <div id="model-images-fullres" class="image-grid"></div>
+      </details>
+
+      <h2>3. API Options</h2>
+
+      <div class="options-group">
+        <label>Gemini Prompt Preset</label>
+        <select id="gemini-preset">
+          <option value="face-swap">Face Swap</option>
+          <option value="virtual-tryon">Virtual Try-On</option>
+          <option value="identity-transfer">Identity Transfer</option>
+          <option value="custom">Custom Prompt</option>
+        </select>
+        <textarea id="gemini-custom-prompt" placeholder="Enter custom prompt..." style="display:none;"></textarea>
+      </div>
+
+      <div class="options-group">
+        <label>Fashn.ai Category</label>
+        <select id="fashn-category">
+          <option value="auto">Auto</option>
+          <option value="tops">Tops</option>
+          <option value="bottoms">Bottoms</option>
+          <option value="one-pieces">One-pieces</option>
+        </select>
+        <label>Fashn.ai Mode</label>
+        <select id="fashn-mode">
+          <option value="performance">Performance (fast)</option>
+          <option value="balanced" selected>Balanced</option>
+          <option value="quality">Quality (slow)</option>
+        </select>
+      </div>
+
+      <div class="button-bar">
+        <button id="run-all" class="btn btn-primary">Run All Configured APIs</button>
+      </div>
+    </section>
+
+    <section class="panel" id="results-panel">
+      <h2>Results</h2>
+      <div id="results-grid">
+        <div class="result-card" data-api="gemini">
+          <div class="card-header">
+            <h3>Gemini <span class="badge">Nano Banana 2</span></h3>
+            <span class="status-dot" id="status-gemini"></span>
+            <button class="btn btn-sm" data-run="gemini">Run</button>
+          </div>
+          <div class="card-body">
+            <div class="placeholder">Select images and click Run</div>
+          </div>
+          <div class="card-footer"></div>
+        </div>
+
+        <div class="result-card" data-api="fashn">
+          <div class="card-header">
+            <h3>Fashn.ai <span class="badge">Virtual Try-On</span></h3>
+            <span class="status-dot" id="status-fashn"></span>
+            <button class="btn btn-sm" data-run="fashn">Run</button>
+          </div>
+          <div class="card-body">
+            <div class="placeholder">Select images and click Run</div>
+          </div>
+          <div class="card-footer"></div>
+        </div>
+
+        <div class="result-card" data-api="claid">
+          <div class="card-header">
+            <h3>claid.ai <span class="badge">Face Swap</span></h3>
+            <span class="status-dot" id="status-claid"></span>
+            <button class="btn btn-sm" data-run="claid">Run</button>
+          </div>
+          <div class="card-body">
+            <div class="placeholder">Select images and click Run</div>
+          </div>
+          <div class="card-footer"></div>
+        </div>
+
+        <div class="result-card" data-api="higgsfield">
+          <div class="card-header">
+            <h3>Higgsfield <span class="badge">Face Swap</span></h3>
+            <span class="status-dot" id="status-higgsfield"></span>
+            <button class="btn btn-sm" data-run="higgsfield">Run</button>
+          </div>
+          <div class="card-body">
+            <div class="placeholder">Select images and click Run</div>
+          </div>
+          <div class="card-footer"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox for enlarged image view -->
+  <div id="lightbox" class="lightbox" style="display:none;">
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Enlarged result">
+      <button id="lightbox-close" class="btn">&times;</button>
+    </div>
+  </div>
+
+  <script src="/public/app.js"></script>
+</body>
+</html>
